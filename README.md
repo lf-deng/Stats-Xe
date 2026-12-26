@@ -1,6 +1,6 @@
 # Stats Xe
 
-[简体中文](README.zh-CN.md) · [Download v1.1.1 for Intel Macs](https://github.com/lf-deng/Stats-Xe/releases/download/v1.1.1/Stats-Xe-1.1.1.zip) · [Tested laptop configuration](https://github.com/lf-deng/HP-ZHAN66-G4-Hackintosh-Tahoe)
+[简体中文](README.zh-CN.md) · [Download v1.1.2 for Intel Macs](https://github.com/lf-deng/Stats-Xe/releases/download/v1.1.2/Stats-Xe-1.1.2.zip) · [Tested laptop configuration](https://github.com/lf-deng/HP-ZHAN66-G4-Hackintosh-Tahoe)
 
 Stats Xe is a standalone macOS menu bar monitor for **Intel Iris Xe on Tiger Lake with WhateverXe**. On the test machine, Metal ran correctly while the standard GPU utilization counter stayed at 0%. Stats Xe reads engine transitions and command queue times to estimate activity.
 
@@ -16,7 +16,7 @@ The estimate requires the Tiger Lake `TGLCSB12Live` diagnostic data in the forma
 
 ## Run it
 
-1. Download [Stats-Xe-1.1.1.zip](https://github.com/lf-deng/Stats-Xe/releases/tag/v1.1.1), unpack it and move **Stats Xe.app** to Applications. Quit any earlier copy before replacing it.
+1. Download [Stats-Xe-1.1.2.zip](https://github.com/lf-deng/Stats-Xe/releases/tag/v1.1.2), unpack it and move **Stats Xe.app** to Applications. Quit any earlier copy before replacing it.
 2. Open the app and look for **Xe** in the menu bar. Allow a few seconds for the first estimate, such as **Xe 8%**. There is no Dock window.
 3. Click the readout for a 60-second chart, per-engine activity, submissions per second and GART mapped memory. Choose a 1, 2 or 5 second refresh interval. **节能采样** reduces the sampling rate.
 4. In both two-metric modes, the top line shows Xe and either utilization or submissions per second. The bottom line shows mapped memory.
@@ -28,7 +28,7 @@ The release is ad-hoc signed and has no Apple notarization. If macOS blocks the 
 Use a Mac with Swift and the macOS SDK. The tested build used Command Line Tools 26.6.
 
 ```sh
-git clone --branch v1.1.1 https://github.com/lf-deng/Stats-Xe.git
+git clone --branch v1.1.2 https://github.com/lf-deng/Stats-Xe.git
 cd Stats-Xe
 bash build.sh
 "build/Stats Xe.app/Contents/MacOS/StatsXe" --check 5

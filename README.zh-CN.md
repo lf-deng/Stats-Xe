@@ -1,6 +1,6 @@
 # Stats Xe
 
-[English](README.md) · [下载 Intel 版 v1.1.1](https://github.com/lf-deng/Stats-Xe/releases/download/v1.1.1/Stats-Xe-1.1.1.zip) · [战 66 实测配置](https://github.com/lf-deng/HP-ZHAN66-G4-Hackintosh-Tahoe)
+[English](README.md) · [下载 Intel 版 v1.1.2](https://github.com/lf-deng/Stats-Xe/releases/download/v1.1.2/Stats-Xe-1.1.2.zip) · [战 66 实测配置](https://github.com/lf-deng/HP-ZHAN66-G4-Hackintosh-Tahoe)
 
 Stats Xe 是一款独立运行的 macOS 菜单栏工具，适用于通过 WhateverXe 驱动的 Tiger Lake Iris Xe 核显。在实测机器上，Metal 能正常执行任务，但系统的 GPU 利用率始终为 0%。这个工具通过引擎状态和命令队列计时估算繁忙程度，可与原版 [Stats](https://github.com/exelban/stats) 同时使用。
 
@@ -14,7 +14,7 @@ Stats Xe 是一款独立运行的 macOS 菜单栏工具，适用于通过 Whatev
 
 ## 安装与使用
 
-1. 下载 [Stats-Xe-1.1.1.zip](https://github.com/lf-deng/Stats-Xe/releases/tag/v1.1.1)，解压后把 **Stats Xe.app** 放进「应用程序」。升级前先退出旧版。
+1. 下载 [Stats-Xe-1.1.2.zip](https://github.com/lf-deng/Stats-Xe/releases/tag/v1.1.2)，解压后把 **Stats Xe.app** 放进「应用程序」。升级前先退出旧版。
 2. 启动后在屏幕顶部查找 **Xe**。几秒后会显示利用率估算值，例如 **Xe 8%**。程序不显示 Dock 窗口。
 3. 点击菜单栏读数查看最近 60 秒的历史、渲染和计算引擎活动、每秒提交数及 GART 映射内存。可选择 1、2、5 秒刷新，也可以开启「节能采样」。
 4. 选择双指标模式时，上行显示 Xe 和利用率或提交速率，下行显示映射内存。
@@ -26,7 +26,7 @@ Stats Xe 是一款独立运行的 macOS 菜单栏工具，适用于通过 Whatev
 实测使用 Command Line Tools 26.6，无需安装完整 Xcode。
 
 ```sh
-git clone --branch v1.1.1 https://github.com/lf-deng/Stats-Xe.git
+git clone --branch v1.1.2 https://github.com/lf-deng/Stats-Xe.git
 cd Stats-Xe
 bash build.sh
 "build/Stats Xe.app/Contents/MacOS/StatsXe" --check 5
