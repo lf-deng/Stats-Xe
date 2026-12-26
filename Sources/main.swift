@@ -105,6 +105,25 @@ final class MonitorView: NSView {
     }
 }
 
+private func stackedReadout(_ metric: String, memory: String) -> NSImage {
+    let font = NSFont.monospacedDigitSystemFont(ofSize: 10, weight: .medium)
+    let attributes: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: NSColor.black]
+    let top = NSAttributedString(string: "Xe \(metric)", attributes: attributes)
+    let bottom = NSAttributedString(string: memory, attributes: attributes)
+    // Reserve space for three digits so fluctuations don't move adjacent items.
+    let minimum = ("Xe 100%" as NSString).size(withAttributes: attributes).width
+    let width = ceil(max(minimum, top.size().width, bottom.size().width))
+    let image = NSImage(size: NSSize(width: width, height: 20), flipped: false) { rect in
+        for (line, center) in [(top, rect.midY + 5), (bottom, rect.midY - 5)] {
+            let size = line.size()
+            line.draw(at: NSPoint(x: round(rect.midX - size.width / 2), y: round(center - size.height / 2)))
+        }
+        return true
+    }
+    image.isTemplate = true
+    return image
+}
+
 final class App: NSObject, NSApplicationDelegate {
     private let item = NSStatusBar.system.statusItem(withLength:NSStatusItem.variableLength)
     private let dashboard = MonitorView(frame:NSRect(x:0,y:0,width:312,height:355))
@@ -186,11 +205,18 @@ final class App: NSObject, NSApplicationDelegate {
         for opt in periods {opt.state=opt.tag==period ? .on : .off}
         let speed=latest.map { $0.speed + "/s" } ?? "—"
         let memory=latest?.memory ?? "—"
-        let percent=latest?.estimate.map { "≈\($0)%" } ?? "—"
-        let title = [percent,speed,memory,"\(percent) · \(memory)","\(speed) · \(memory)"][(0...4).contains(mode) ? mode : 0]
-        item.button?.title = "Xe \(title)"
-        item.button?.toolTip = "Intel Iris Xe  ·  利用率 \(percent)  ·  提交 \(speed)  ·  GART \(memory)"
-        item.button?.setAccessibilityLabel(item.button?.toolTip)
+        let percent=latest?.percent ?? "—"
+        guard let button = item.button else { return }
+        if mode == 3 || mode == 4 {
+            button.title = ""
+            button.image = stackedReadout(mode == 3 ? percent : speed, memory: memory)
+        } else {
+            button.image = nil
+            let metric = mode == 1 ? speed : mode == 2 ? memory : percent
+            button.title = "Xe \(metric)"
+        }
+        button.toolTip = "Intel Iris Xe  ·  利用率 \(percent)  ·  提交 \(speed)  ·  GART \(memory)"
+        button.setAccessibilityLabel(button.toolTip)
     }
     private func sample() {
         guard !pending else {return};pending=true

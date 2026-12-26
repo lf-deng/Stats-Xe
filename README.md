@@ -17,8 +17,9 @@ The estimate requires the Tiger Lake `TGLCSB12Live` diagnostic data in the forma
 ## Run it
 
 1. Download [Stats-Xe-1.1.1.zip](https://github.com/lf-deng/Stats-Xe/releases/tag/v1.1.1), unpack it and move **Stats Xe.app** to Applications. Quit any earlier copy before replacing it.
-2. Open the app and look for **Xe ≈…%** in the menu bar. Allow a few seconds for the first sample. There is no Dock window.
+2. Open the app and look for **Xe** in the menu bar. Allow a few seconds for the first estimate, such as **Xe 8%**. There is no Dock window.
 3. Click the readout for a 60-second chart, per-engine activity, submissions per second and GART mapped memory. Choose a 1, 2 or 5 second refresh interval. **节能采样** reduces the sampling rate.
+4. In both two-metric modes, the top line shows Xe and either utilization or submissions per second. The bottom line shows mapped memory.
 
 The release is ad-hoc signed and has no Apple notarization. If macOS blocks the downloaded app, build it locally from the tagged source.
 
